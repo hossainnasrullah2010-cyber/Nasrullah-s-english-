@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English-1 (25712) Grammar Master Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-light: #eef2ff;
+      --secondary: #0ea5e9;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 60%, #0284c7 100%);
+      color: #ffffff;
+      padding: 28px 16px 36px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(49, 46, 129, 0.25);
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Navigation */
+    .nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-tabs {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .rule-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .formula-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid #c7d2fe;
+    }
+
+    .clue-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 10px 0;
+      font-size: 0.94rem;
+    }
+
+    .clue-box strong {
+      color: #b45309;
+    }
+
+    .example-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .example-list li {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    .en {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .ans {
+      color: #059669;
+      font-weight: 700;
+      background: #d1fae5;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* V1 V2 V3 Intro Grid */
+    .v-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .v-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .v-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .v-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Search & Filter */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .tag-imp {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    /* POS & Structure Badges */
+    .pos-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+    }
+    .tag-noun { background: #dbeafe; color: #1e40af; }
+    .tag-verb { background: #dcfce7; color: #166534; }
+    .tag-adj  { background: #fce7f3; color: #9d174d; }
+    .tag-adv  { background: #fef3c7; color: #92400e; }
+    .tag-pron { background: #f3e8ff; color: #6b21a8; }
+
+    .struct-formula {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin: 8px 0;
+    }
+
+    .s-box {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .s-sub  { background: #e0e7ff; color: #3730a3; }
+    .s-verb { background: #dcfce7; color: #166534; }
+    .s-obj  { background: #ffedd5; color: #9a3412; }
+    .s-adv  { background: #fef9c3; color: #854d0e; }
+    .s-comp { background: #fae8ff; color: #86198f; }
+
+    /* Quiz Styles */
+    .quiz-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .quiz-exp {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .score-bar {
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .reset-btn {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-top">Polytechnic 1st Semester • Subject Code: 25712</div>
+    <h1>English-1 Grammar Master Guide</h1>
+    <p>ক্লাসের নোটের সব গ্রামার রুলস, V1/V2/V3 লিস্ট এবং প্র্যাকটিস কুইজ — একদম সহজ বাংলায়</p>
+  </header>
+
+  <div class="nav-wrapper">
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="openTab('verbs', this)">১. Right Form of Verbs</button>
+      <button class="tab-btn" onclick="openTab('vlist', this)">২. V1, V2, V3 লিস্ট</button>
+      <button class="tab-btn" onclick="openTab('pos', this)">৩. Parts of Speech</button>
+      <button class="tab-btn" onclick="openTab('structure', this)">৪. Sentence Structure</button>
+      <button class="tab-btn" onclick="openTab('quiz', this)">৫. প্র্যাকটিস কুইজ</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- SECTION 1: RIGHT FORM OF VERBS -->
+    <section id="verbs" class="section active">
+      <h2 class="section-title">১. Right Form of Verbs (ক্লাসের ৮টি গোল্ডেন রুলস)</h2>
+      <p class="section-desc">বাক্যের ভেতরে থাকা কিছু <strong>Clue Word (সংকেত শব্দ)</strong> দেখলেই বুঝে যাবে ভার্বের কোন রূপ (V1, V2, V3 নাকি V-ing) বসবে।</p>
+
+      <!-- Rule 1 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">নিয়ম ১: চিরন্তন সত্য ও প্রতিদিনের অভ্যাস</span>
+          <span class="formula-pill">Subject + V1 (বা V1 + s/es)</span>
+        </div>
+        <p>কোনো কাজ প্রতিদিন ঘটে, অভ্যাস বোঝায় বা চিরন্তন সত্য (Universal Truth) হলে ভার্বের মূল রূপ (<strong>V1</strong>) বসে।</p>
+        <div class="clue-box">
+          <strong>সংকেত শব্দ:</strong> always, usually, often, sometimes, regularly, normally, generally, occasionally, on Friday, on the weekend.
+        </div>
+        <p><strong>মনে রাখবে:</strong> Subject যদি একা হয় (যেমন: <em>He, She, It, The earth, বা কোনো একজনের নাম</em>), তাহলে V1-এর সাথে <strong>s বা es</strong> যোগ করতে হয়। কিন্তু <em>I, We, You, They</em> হলে s/es যোগ হবে না।</p>
+        <ul class="example-list">
+          <li><span class="en">He (get) up at 6 am. &rarr; He <span class="ans">gets</span> up at 6 am.</span> (He একা তাই s যোগ হয়েছে)</li>
+          <li><span class="en">The earth (move) round the sun. &rarr; The earth <span class="ans">moves</span> round the sun.</span> (চিরন্তন সত্য)</li>
+          <li><span class="en">He always (come) late. &rarr; He always <span class="ans">comes</span> late.</span> (always আছে)</li>
+          <li><span class="en">I (go) for a walk on Friday. &rarr; I <span class="ans">go</span> for a walk on Friday.</span> (I আছে তাই s যোগ হয়নি)</li>
+        </ul>
+      </div>
+
+      <!-- Rule 2 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">নিয়ম ২: অতীতের ঘটনা বোঝালে</span>
+          <span class="formula-pill">Subject + V2 (Past Form)</span>
+        </div>
+        <p>কাজটি অতীতে ঘটে গেছে এমন কোনো শব্দ বাক্যে থাকলে সরাসরি ভার্বের Past রূপ (<strong>V2</strong>) বসবে।</p>
+        <div class="clue-box">
+          <strong>সংকেত শব্দ:</strong> yesterday, last night / last day, the previous day, ago, long ago, before, once, অথবা যেকোনো বিগত সাল (যেমন: 1971, 2020)।
+        </div>
+        <ul class="example-list">
+          <li><span class="en">I (can) not sleep last night. &rarr; I <span class="ans">could</span> not sleep last night.</span> (can-এর V2 হলো could)</li>
+          <li><span class="en">Once there (live) a king. &rarr; Once there <span class="ans">lived</span> a king.</span> (Once আছে)</li>
+          <li><span class="en">He (leave) the country yesterday. &rarr; He <span class="ans">left</span> the country yesterday.</span> (leave-এর V2 হলো left)</li>
+          <li><span class="en">Bangladesh (become) independent in 1971. &rarr; Bangladesh <span class="ans">became</span> independent in 1971.</span></li>
+        </ul>
+      </div>
+
+      <!-- Rule 3 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">নিয়ম ৩: কাজটি এখন চলছে বোঝালে</span>
+          <span class="formula-pill">am / is / are + V-ing</span>
+        </div>
+        <p>কাজটি ঠিক এই মুহূর্তে চলছে এমন সংকেত থাকলে Subject অনুযায়ী <strong>am / is / are</strong> বসিয়ে মূল ভার্বের সাথে <strong>ing</strong> যোগ করবে।</p>
+        <div class="clue-box">
+          <strong>সংকেত শব্দ:</strong> now, at present, at this moment, right now.
+        </div>
+        <ul class="example-list">
+          <li><span class="en">It (rain) now. &rarr; It <span class="ans">is raining</span> now.</span></li>
+          <li><span class="en">I (live) in Barishal at present. &rarr; I <span class="ans">am living</span> in Barishal at present.</span></li>
+        </ul>
+      </div>
+
+      <!-- Rule 4 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">নিয়ম ৪: কাজটি এইমাত্র শেষ হয়েছে বোঝালে</span>
+          <span class="formula-pill">have / has + V3</span>
+        </div>
+        <p>কাজটি কিছুক্ষণ আগে শেষ হয়েছে কিন্তু তার ফল এখনো আছে—এমন শব্দ থাকলে <strong>have বা has</strong> বসিয়ে ভার্বের ৩য় রূপ (<strong>V3</strong>) বসাবে। (He/She/It হলে <em>has</em>, বাকিদের ক্ষেত্রে <em>have</em>)।</p>
+        <div class="clue-box">
+          <strong>সংকেত শব্দ:</strong> already, just, just now, yet, recently, lately.
+        </div>
+        <ul class="example-list">
+          <li><span class="en">He (buy) a laptop recently. &rarr; He <span class="ans">has bought</span> a laptop recently.</span> (buy-এর V3 হলো bought)</li>
+        </ul>
+      </div>
+
+      <!-- Rule 5 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">নিয়ম ৫: ভবিষ্যতের কথা বোঝালে</span>
+          <span class="formula-pill">shall / will + V1</span>
+        </div>
+        <p>কাজটি সামনে ঘটবে এমন শব্দ থাকলে <strong>will</strong> বসিয়ে ভার্বের মূল রূপ (<strong>V1</strong>) বসাবে।</p>
+        <div class="clue-box">
+          <strong>সংকেত শব্দ:</strong> tomorrow, the next day, the coming day, বা সামনের কোনো সাল।
+        </div>
+        <ul class="example-list">
+          <li><span class="en">He (visit) us tomorrow. &rarr; He <span class="ans">will visit</span> us tomorrow.</span></li>
+        </ul>
+      </div>
+
+      <!-- Rule 6 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">নিয়ম ৬: Modal Auxiliary-এর পর সবসময় V1</span>
+          <span class="formula-pill">Modal + V1 (s/es বা ing হবে না)</span>
+        </div>
+        <p><strong>can, could, may, might, shall, should, will, would, must, had better, would rather</strong> — এই শব্দগুলোর ঠিক পরে ব্র্যাকেটের ভার্বটির কোনো পরিবর্তন হয় না, সরাসরি <strong>V1</strong> বসে।</p>
+        <ul class="example-list">
+          <li><span class="en">He may (help) me. &rarr; He may <span class="ans">help</span> me.</span></li>
+          <li><span class="en">You had better (go) now. &rarr; You had better <span class="ans">go</span> now.</span></li>
+        </ul>
+      </div>
+
+      <!-- Rule 7 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">নিয়ম ৭: Preposition-এর পর Verb + ing</span>
+          <span class="formula-pill">Preposition (of, by, for, in...) + V-ing</span>
+        </div>
+        <p>যেকোনো Preposition (যেমন: <em>of, by, for, in, on, into, from, with, without, at</em>)-এর ঠিক পরেই ভার্ব থাকলে তার সাথে <strong>ing</strong> যোগ করতে হয়। (শুধু <em>to</em> এর পরে V1 বসে)।</p>
+        <ul class="example-list">
+          <li><span class="en">He is fond of (read). &rarr; He is fond of <span class="ans">reading</span>.</span> (of একটি Preposition)</li>
+          <li><span class="en">By (work) hard, you will prosper in life. &rarr; By <span class="ans">working</span> hard, you will prosper in life.</span></li>
+        </ul>
+      </div>
+
+      <!-- Rule 8 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">নিয়ম ৮: Infinitive-এর ব্যবহার (to + V1)</span>
+          <span class="formula-pill">to + V1</span>
+        </div>
+        <p><strong>ক)</strong> একই বাক্যে পরপর দুটি ভার্ব থাকলে (বিশেষ করে <em>want, like, love, try, decide</em> এর পর) দ্বিতীয় ভার্বটির আগে <strong>to</strong> বসে।<br>
+        <strong>খ)</strong> কোনো কাজের নাম দিয়ে বাক্য শুরু হলে (এবং পরে <em>is/was</em> থাকলে) শুরুতে <strong>To + V1</strong> বসে।</p>
+        <ul class="example-list">
+          <li><span class="en">I want (go) there. &rarr; I want <span class="ans">to go</span> there.</span></li>
+          <li><span class="en">I like (eat) mangoes. &rarr; I like <span class="ans">to eat</span> mangoes.</span></li>
+          <li><span class="en">(Tell) a lie is a great sin. &rarr; <span class="ans">To tell</span> a lie is a great sin.</span></li>
+          <li><span class="en">(Err) is human. &rarr; <span class="ans">To err</span> is human.</span> (মানুষ মাত্রই ভুল করে)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: V1, V2, V3 LIST -->
+    <section id="vlist" class="section">
+      <h2 class="section-title">২. V1, V2, V3 কী এবং প্রয়োজনীয় ভার্ব লিস্ট</h2>
+      <p class="section-desc">ইংরেজিতে প্রতিটি ক্রিয়া বা Verb-এর ৩টি প্রধান রূপ থাকে। নিচের ৩টি বক্স পড়লেই আর কখনো গুলিয়ে যাবে না:</p>
+
+      <div class="v-grid">
+        <div class="v-card">
+          <h3>V1 = Base / Present Form</h3>
+          <p>এটি ভার্বের <strong>আসল বা মূল রূপ</strong>। বর্তমান কাল (Present), ভবিষ্যৎ (will-এর পর) এবং Modal (can, may)-এর পর এটি বসে।<br><strong>উদাহরণ:</strong> Go (যাওয়া), Eat (খাওয়া), Buy (কেনা)</p>
+        </div>
+        <div class="v-card">
+          <h3>V2 = Past Form</h3>
+          <p>এটি <strong>অতীত কালের রূপ</strong>। কাজটি আগে হয়ে গেছে (yesterday, ago, last night) বোঝাতে শুধু এটি বসে। এর আগে have/has বসে না।<br><strong>উদাহরণ:</strong> Went (গিয়েছিল), Ate (খেয়েছিল), Bought (কিনেছিল)</p>
+        </div>
+        <div class="v-card">
+          <h3>V3 = Past Participle Form</h3>
+          <p>কাজটি <strong>সম্পূর্ণ শেষ হয়ে গেছে</strong> এমন রূপ। এটি কখনো একা বসে না—এর আগে অবশ্যই <em>have, has, had</em> বা <em>am, is, are, was, were</em> থাকে।<br><strong>উদাহরণ:</strong> Gone (গিয়েছে), Eaten (খেয়েছে), Bought (কিনেছে)</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input type="text" id="verbSearch" class="search-input" placeholder="ইংরেজি ভার্ব বা বাংলা অর্থ লিখে খুঁজুন (যেমন: buy, যাওয়া, sleep)..." onkeyup="renderVerbs()">
+        <button class="filter-btn active" onclick="setFilter('all', this)">সবগুলো (৫৫টি)</button>
+        <button class="filter-btn" onclick="setFilter('note', this)">ক্লাসের নোটের ভার্ব</button>
+        <button class="filter-btn" onclick="setFilter('irregular', this)">ভিন্ন রূপ (Irregular)</button>
+        <button class="filter-btn" onclick="setFilter('regular', this)">শেষে -ed যুক্ত (Regular)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>বাংলা অর্থ</th>
+              <th>V1 (Present / মূল রূপ)</th>
+              <th>V2 (Past রূপ)</th>
+              <th>V3 (Past Participle)</th>
+            </tr>
+          </thead>
+          <tbody id="verbTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PARTS OF SPEECH -->
+    <section id="pos" class="section">
+      <h2 class="section-title">৩. Parts of Speech চেনার সহজ কৌশল</h2>
+      <p class="section-desc">পরীক্ষায় একটি বাক্যের নিচে দাগ দেওয়া শব্দটি কোন Parts of Speech তা লিখতে হয়।</p>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">ক্লাসের স্পেশাল ৭টি উদাহরণ (পরীক্ষায় হুবহু আসতে পারে!)</span>
+          <span class="formula-pill">খাতার নোট থেকে</span>
+        </div>
+        <ul class="example-list">
+          <li>
+            <span class="en">1. I <strong><u>water</u></strong> the plants.</span> &rarr; <span class="pos-tag tag-verb">Verb</span><br>
+            <small>ব্যাখ্যা: এখানে <em>water</em> মানে পানি নয়, বরং "পানি দেওয়া" কাজ বোঝাচ্ছে। তাই এটি Verb।</small>
+          </li>
+          <li>
+            <span class="en">2. I <strong><u>saw</u></strong> (১ম) a <strong><u>saw</u></strong> (২য়) to the <strong><u>saw</u></strong> (৩য়) mill.</span><br>
+            &bull; ১ম <strong>saw</strong> = <span class="pos-tag tag-verb">Verb</span> (দেখেছিলাম — কাজ বোঝাচ্ছে)<br>
+            &bull; ২য় <strong>saw</strong> = <span class="pos-tag tag-noun">Noun</span> (করাত — একটি বস্তুর নাম, আগে <em>a</em> আছে)<br>
+            &bull; ৩য় <strong>saw</strong> = <span class="pos-tag tag-adj">Adjective</span> (<em>mill</em> বা কলটি কিসের কল তা বোঝাচ্ছে, তাই Adjective)
+          </li>
+          <li>
+            <span class="en">3. The Muslim <strong><u>fast</u></strong> in the month of Ramadan.</span> &rarr; <span class="pos-tag tag-verb">Verb</span><br>
+            <small>ব্যাখ্যা: এখানে <em>fast</em> মানে দ্রুত নয়, "রোজা রাখা" কাজ বোঝাচ্ছে। তাই এটি Verb।</small>
+          </li>
+          <li>
+            <span class="en">4. <strong><u>Walking</u></strong> is a good habit.</span> &rarr; <span class="pos-tag tag-noun">Noun (Gerund)</span><br>
+            <small>ব্যাখ্যা: বাক্যের একদম শুরুতে <em>Verb + ing</em> বসে যদি কোনো কাজের নাম বোঝায় (এবং তার পর <em>is/was</em> থাকে), তবে তা Noun হয়।</small>
+          </li>
+          <li>
+            <span class="en">5. I found <strong><u>him</u></strong> <strong><u>sick</u></strong>.</span><br>
+            &bull; <strong>him</strong> = <span class="pos-tag tag-pron">Pronoun</span> (নামের পরিবর্তে বসেছে)<br>
+            &bull; <strong>sick</strong> = <span class="pos-tag tag-adj">Adjective</span> (তার অবস্থা বা কেমন আছে তা বোঝাচ্ছে)
+          </li>
+          <li>
+            <span class="en">6. <strong><u>Who</u></strong> believes a liar?</span> &rarr; <span class="pos-tag tag-pron">Pronoun</span><br>
+            <small>ব্যাখ্যা: <em>Who</em> দিয়ে কোনো ব্যক্তির পরিবর্তে প্রশ্ন করা হয়েছে (Interrogative / Relative Pronoun)।</small>
+          </li>
+          <li>
+            <span class="en">7. <strong><u>Where</u></strong> do you live?</span> &rarr; <span class="pos-tag tag-adv">Adverb</span><br>
+            <small>ব্যাখ্যা: <em>Where</em> দিয়ে স্থান বা জায়গা (Adverb of place) বোঝানো হয়েছে।</small>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">যেকোনো নতুন শব্দ চেনার শর্টকাট ফর্মুলা</span>
+        </div>
+        <ul class="example-list">
+          <li><span class="pos-tag tag-noun">Noun</span> যেকোনো কিছুর নাম। শব্দের শেষে <strong>-tion, -sion, -ment, -ness, -ism, -ship, -ty</strong> থাকলে সেটি নিশ্চিত Noun (যেমন: <em>education, patriotism, development</em>)।</li>
+          <li><span class="pos-tag tag-adj">Adjective</span> দোষ, গুণ, অবস্থা বা সংখ্যা বোঝায় (যেমন: <em>good, sick, beautiful, five</em>)। সাধারণত Noun-এর ঠিক আগে বসে।</li>
+          <li><span class="pos-tag tag-verb">Verb</span> কোনো কিছু করা, হওয়া বা থাকা বোঝায় (যেমন: <em>go, eat, is, am, are, look, feel</em>)।</li>
+          <li><span class="pos-tag tag-adv">Adverb</span> কাজটি <strong>কখন, কোথায় বা কীভাবে</strong> হচ্ছে তা বোঝায়। শব্দের শেষে <strong>-ly</strong> থাকলে (যেমন: <em>slowly, recently, usually</em>) তা Adverb।</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SENTENCE STRUCTURE -->
+    <section id="structure" class="section">
+      <h2 class="section-title">৪. Sentence Structure (বাক্যের গঠন চেনার নিয়ম)</h2>
+      <p class="section-desc">একটি বাক্যের কোন অংশটি <strong>Subject, Verb, Object, Adverb</strong> নাকি <strong>Complement</strong>—তা বের করার ৪টি প্রশ্ন পদ্ধতি:</p>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">বাক্যের অংশ চেনার ৪টি জাদুর প্রশ্ন</span>
+        </div>
+        <ul class="example-list">
+          <li><strong>১. Subject (কর্তা):</strong> Verb-কে <strong>"কে" বা "কারা"</strong> দিয়ে প্রশ্ন করলে যে উত্তর পাওয়া যায়।<br>
+          <em>উদাহরণ:</em> <strong>We</strong> write a letter. (কে লেখে? &rarr; <strong>We</strong> = Subject)</li>
+          <li><strong>২. Object (কর্ম):</strong> Verb-কে <strong>"কী" বা "কাকে"</strong> দিয়ে প্রশ্ন করলে যে উত্তর পাওয়া যায়।<br>
+          <em>উদাহরণ:</em> I eat <strong>rice</strong>. (কী খাই? &rarr; <strong>rice</strong> = Object) | I help <strong>him</strong>. (কাকে সাহায্য করি? &rarr; <strong>him</strong> = Object)</li>
+          <li><strong>৩. Adverb:</strong> Verb-কে <strong>"কোথায়", "কখন" বা "কীভাবে"</strong> দিয়ে প্রশ্ন করলে যে উত্তর পাওয়া যায় (এটি Object নয়!)।<br>
+          <em>উদাহরণ:</em> I go <strong>home</strong>. (কোথায় যাই? &rarr; <strong>home</strong> = Adverb, এখানে কোনো Object নেই)।</li>
+          <li><strong>৪. Complement:</strong> <strong>Linking Verb</strong> (<em>am, is, are, was, were, look, feel, become</em>)-এর পর Subject-এর নিজের পরিচয় বা গুণ বসলে তাকে Complement বলে।<br>
+          <em>উদাহরণ:</em> I am <strong>a student</strong>. (আমিই স্টুডেন্ট &rarr; Complement) | You look <strong>gorgeous</strong>. (তুমিই গর্জিয়াস &rarr; Complement)।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="rule-title">ক্লাসের ৭টি Sentence Pattern (হুবহু নোট থেকে)</span>
+        </div>
+        <ul class="example-list">
+          <li>
+            <div class="struct-formula"><span class="s-box s-sub">Subject</span> + <span class="s-box s-verb">Transitive Verb</span> + <span class="s-box s-obj">Object</span></div>
+            <span class="en">We write a letter. / I eat rice. / I help him.</span>
+          </li>
+          <li>
+            <div class="struct-formula"><span class="s-box s-sub">Subject</span> + <span class="s-box s-verb">Intransitive Verb</span> + <span class="s-box s-adv">Adverb</span></div>
+            <span class="en">I go home.</span> (এখানে Object নেই, <em>home</em> হলো Adverb of place)
+          </li>
+          <li>
+            <div class="struct-formula"><span class="s-box s-sub">Subject</span> + <span class="s-box s-verb">Linking Verb</span> + <span class="s-box s-comp">Complement (Noun/Adj)</span></div>
+            <span class="en">I am a student. / You look gorgeous. / I feel tired.</span>
+          </li>
+          <li>
+            <div class="struct-formula"><span class="s-box s-sub">Subject</span> + <span class="s-box s-verb">Verb</span> + <span class="s-box s-obj">Indirect Object (ব্যক্তি)</span> + <span class="s-box s-obj">Direct Object (বস্তু)</span></div>
+            <span class="en">He teaches <strong>us</strong> (ব্যক্তি) <strong>English</strong> (বস্তু). / I wrote <strong>him</strong> <strong>a letter</strong>.</span>
+          </li>
+          <li>
+            <div class="struct-formula"><span class="s-box s-sub">Subject</span> + <span class="s-box s-verb">Verb</span> + <span class="s-box s-obj">Object</span> + <span class="s-box s-comp">Complement</span></div>
+            <span class="en">We made <strong>him</strong> <strong>captain</strong>.</span> (যাকে বানানো হলো সেই ক্যাপ্টেন, তাই <em>captain</em> হলো Object Complement)
+          </li>
+          <li>
+            <div class="struct-formula"><span class="s-box s-sub">Subject</span> + <span class="s-box s-verb">Verb</span> + <span class="s-box s-adv">Adverb</span> + <span class="s-box s-adv">Adverb</span></div>
+            <span class="en">He goes <strong>home</strong> (কোথায়) <strong>late</strong> (কখন). / I went <strong>home</strong> <strong>yesterday</strong>.</span>
+          </li>
+          <li>
+            <div class="struct-formula"><span class="s-box s-verb">Verb</span> + <span class="s-box s-obj">Object</span> (Imperative Sentence / আদেশ-অনুরোধ)</div>
+            <span class="en">Take it. / Help me. / Do it. / Give me.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE QUIZ -->
+    <section id="quiz" class="section">
+      <h2 class="section-title">৫. পরীক্ষার প্রস্তুতি কুইজ (১৫টি প্রশ্ন)</h2>
+      <p class="section-desc">নিজে নিজে উত্তর দিয়ে চেক করো কতগুলো পারছো! ভুল হলেও সাথে সাথে বাংলা ব্যাখ্যা দেখতে পাবে।</p>
+
+      <div class="score-bar">
+        <div><strong>তোমার স্কোর:</strong> <span id="scoreText">0 / 15</span></div>
+        <button class="reset-btn" onclick="renderQuiz()">আবার শুরু করো</button>
+      </div>
+
+      <div id="quizContainer">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Prepared for Polytechnic 1st Semester Midterm Exam • Best of Luck!
+  </footer>
+
+  <script>
+    // Tab Navigation
+    function openTab(sectionId, btn) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Verb Data (55 Important Verbs including all from notebook)
+    const verbsData = [
+      { bn: "যাওয়া", v1: "go", v2: "went", v3: "gone", type: "irregular", note: true },
+      { bn: "খাওয়া", v1: "eat", v2: "ate", v3: "eaten", type: "irregular", note: true },
+      { bn: "বলা", v1: "tell", v2: "told", v3: "told", type: "irregular", note: true },
+      { bn: "ভুল করা", v1: "err", v2: "erred", v3: "erred", type: "regular", note: true },
+      { bn: "পড়া", v1: "read", v2: "read (রেড)", v3: "read (রেড)", type: "irregular", note: true },
+      { bn: "কাজ করা", v1: "work", v2: "worked", v3: "worked", type: "regular", note: true },
+      { bn: "সাহায্য করা", v1: "help", v2: "helped", v3: "helped", type: "regular", note: true },
+      { bn: "পাওয়া / ওঠা", v1: "get", v2: "got", v3: "got / gotten", type: "irregular", note: true },
+      { bn: "ঘোরা / নড়া", v1: "move", v2: "moved", v3: "moved", type: "regular", note: true },
+      { bn: "আসা", v1: "come", v2: "came", v3: "come", type: "irregular", note: true },
+      { bn: "ঘুমানো", v1: "sleep", v2: "slept", v3: "slept", type: "irregular", note: true },
+      { bn: "বাস করা", v1: "live", v2: "lived", v3: "lived", type: "regular", note: true },
+      { bn: "ত্যাগ করা / চলে যাওয়া", v1: "leave", v2: "left", v3: "left", type: "irregular", note: true },
+      { bn: "হওয়া", v1: "become", v2: "became", v3: "become", type: "irregular", note: true },
+      { bn: "পরিদর্শন / বেড়াতে যাওয়া", v1: "visit", v2: "visited", v3: "visited", type: "regular", note: true },
+      { bn: "বৃষ্টি হওয়া", v1: "rain", v2: "rained", v3: "rained", type: "regular", note: true },
+      { bn: "কেনা", v1: "buy", v2: "bought", v3: "bought", type: "irregular", note: true },
+      { bn: "দেখা", v1: "see", v2: "saw", v3: "seen", type: "irregular", note: true },
+      { bn: "লেখা", v1: "write", v2: "wrote", v3: "written", type: "irregular", note: true },
+      { bn: "শিক্ষা দেওয়া", v1: "teach", v2: "taught", v3: "taught", type: "irregular", note: true },
+      { bn: "তৈরি করা / বানানো", v1: "make", v2: "made", v3: "made", type: "irregular", note: true },
+      { bn: "হাঁটা", v1: "walk", v2: "walked", v3: "walked", type: "regular", note: true },
+      { bn: "খুঁজে পাওয়া", v1: "find", v2: "found", v3: "found", type: "irregular", note: true },
+      { bn: "অনুভব করা", v1: "feel", v2: "felt", v3: "felt", type: "irregular", note: true },
+      { bn: "তাকানো / দেখানো", v1: "look", v2: "looked", v3: "looked", type: "regular", note: true },
+      { bn: "বিশ্বাস করা", v1: "believe", v2: "believed", v3: "believed", type: "regular", note: true },
+      { bn: "উন্নতি করা", v1: "prosper", v2: "prospered", v3: "prospered", type: "regular", note: true },
+      { bn: "হওয়া (Be verb)", v1: "am / is / are", v2: "was / were", v3: "been", type: "irregular", note: true },
+      { bn: "করা", v1: "do", v2: "did", v3: "done", type: "irregular", note: true },
+      { bn: "থাকা / খাওয়া", v1: "have / has", v2: "had", v3: "had", type: "irregular", note: true },
+      { bn: "নেওয়া", v1: "take", v2: "took", v3: "taken", type: "irregular", note: true },
+      { bn: "দেওয়া", v1: "give", v2: "gave", v3: "given", type: "irregular", note: true },
+      { bn: "পারা (সক্ষমতা)", v1: "can", v2: "could", v3: "—", type: "irregular", note: true },
+      { bn: "ভাঙা", v1: "break", v2: "broke", v3: "broken", type: "irregular", note: false },
+      { bn: "আনা", v1: "bring", v2: "brought", v3: "brought", type: "irregular", note: false },
+      { bn: "নির্মাণ করা", v1: "build", v2: "built", v3: "built", type: "irregular", note: false },
+      { bn: "ধরা", v1: "catch", v2: "caught", v3: "caught", type: "irregular", note: false },
+      { bn: "পছন্দ করা / বাছা", v1: "choose", v2: "chose", v3: "chosen", type: "irregular", note: false },
+      { bn: "কাটা", v1: "cut", v2: "cut", v3: "cut", type: "irregular", note: false },
+      { bn: "আঁকা", v1: "draw", v2: "drew", v3: "drawn", type: "irregular", note: false },
+      { bn: "পান করা", v1: "drink", v2: "drank", v3: "drunk", type: "irregular", note: false },
+      { bn: "গাড়ি চালানো", v1: "drive", v2: "drove", v3: "driven", type: "irregular", note: false },
+      { bn: "পড়ে যাওয়া", v1: "fall", v2: "fell", v3: "fallen", type: "irregular", note: false },
+      { bn: "উড়া", v1: "fly", v2: "flew", v3: "flown", type: "irregular", note: false },
+      { bn: "ভুলে যাওয়া", v1: "forget", v2: "forgot", v3: "forgotten", type: "irregular", note: false },
+      { bn: "বেড়ে ওঠা / জন্মানো", v1: "grow", v2: "grew", v3: "grown", type: "irregular", note: false },
+      { bn: "শোনা", v1: "hear", v2: "heard", v3: "heard", type: "irregular", note: false },
+      { bn: "রাখা", v1: "keep", v2: "kept", v3: "kept", type: "irregular", note: false },
+      { bn: "জানা / চেনা", v1: "know", v2: "knew", v3: "known", type: "irregular", note: false },
+      { bn: "হারানো", v1: "lose", v2: "lost", v3: "lost", type: "irregular", note: false },
+      { bn: "সাক্ষাৎ করা", v1: "meet", v2: "met", v3: "met", type: "irregular", note: false },
+      { bn: "দৌড়ানো", v1: "run", v2: "ran", v3: "run", type: "irregular", note: false },
+      { bn: "বলা", v1: "say", v2: "said", v3: "said", type: "irregular", note: false },
+      { bn: "কথা বলা", v1: "speak", v2: "spoke", v3: "spoken", type: "irregular", note: false },
+      { bn: "জয়লাভ করা", v1: "win", v2: "won", v3: "won", type: "irregular", note: false }
+    ];
+
+    let currentFilter = 'all';
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderVerbs();
+    }
+
+    function renderVerbs() {
+      const query = document.getElementById('verbSearch').value.toLowerCase().trim();
+      const tbody = document.getElementById('verbTableBody');
+      tbody.innerHTML = '';
+
+      const filtered = verbsData.filter(item => {
+        const matchesFilter =
+          currentFilter === 'all' ||
+          (currentFilter === 'note' && item.note) ||
+          (currentFilter === 'irregular' && item.type === 'irregular') ||
+          (currentFilter === 'regular' && item.type === 'regular');
+
+        const matchesQuery =
+          item.bn.toLowerCase().includes(query) ||
+          item.v1.toLowerCase().includes(query) ||
+          item.v2.toLowerCase().includes(query) ||
+          item.v3.toLowerCase().includes(query);
+
+        return matchesFilter && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#64748b;">কোনো ভার্ব পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</td></tr>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const tr = document.createElement('tr');
+        const badge = item.note ? '<span class="tag-imp">ক্লাসের নোট</span>' : '';
+        tr.innerHTML = `
+          <td><strong>${item.bn}</strong>${badge}</td>
+          <td class="en">${item.v1}</td>
+          <td class="en">${item.v2}</td>
+          <td class="en">${item.v3}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Quiz Data
+    const quizData = [
+      {
+        q: "1. He (buy) a laptop recently.",
+        options: ["bought", "has bought", "is buying", "buys"],
+        ans: 1,
+        exp: "বাক্যে 'recently' থাকলে Present Perfect Tense (have/has + V3) হয়। তাই 'has bought' সঠিক।"
+      },
+      {
+        q: "2. He is fond of (read) books.",
+        options: ["read", "to read", "reading", "reads"],
+        ans: 2,
+        exp: "'of' একটি Preposition। আর যেকোনো Preposition-এর ঠিক পরে Verb + ing বসে।"
+      },
+      {
+        q: "3. You had better (go) now.",
+        options: ["to go", "went", "going", "go"],
+        ans: 3,
+        exp: "'had better' একটি Modal expression। এর পর সবসময় ভার্বের মূল রূপ (V1) বসে।"
+      },
+      {
+        q: "4. Bangladesh (become) independent in 1971.",
+        options: ["becomes", "has become", "became", "will become"],
+        ans: 2,
+        exp: "1971 একটি বিগত সাল (অতীত)। তাই become-এর V2 রূপ 'became' বসবে।"
+      },
+      {
+        q: "5. It (rain) now.",
+        options: ["rains", "is raining", "rained", "has rained"],
+        ans: 1,
+        exp: "বাক্যে 'now' থাকলে কাজটি এখন চলছে বোঝায় (am/is/are + V-ing)। তাই 'is raining' হবে।"
+      },
+      {
+        q: "6. (Err) is human.",
+        options: ["Err", "Erred", "To err", "Errs"],
+        ans: 2,
+        exp: "কাজের নাম দিয়ে বাক্য শুরু হলে এবং পরে 'is' থাকলে শুরুতে Infinitive (To + V1) বসে।"
+      },
+      {
+        q: "7. He always (come) late.",
+        options: ["come", "came", "comes", "coming"],
+        ans: 2,
+        exp: "'always' থাকলে V1 হয়। আর Subject 'He' একা হওয়ায় ভার্বের সাথে s যোগ হয়ে 'comes' হয়েছে।"
+      },
+      {
+        q: "8. I 'water' the plants. — এখানে 'water' কোন Parts of Speech?",
+        options: ["Noun", "Verb", "Adjective", "Adverb"],
+        ans: 1,
+        exp: "এখানে 'water' দ্বারা গাছে পানি দেওয়া কাজ বোঝানো হয়েছে, তাই এটি Verb।"
+      },
+      {
+        q: "9. 'Walking' is a good habit. — এখানে 'Walking' কী?",
+        options: ["Verb", "Adjective", "Noun (Gerund)", "Adverb"],
+        ans: 2,
+        exp: "বাক্যের শুরুতে Verb+ing সাবজেক্ট হিসেবে বসে কাজের নাম বোঝালে সেটি Noun (Gerund) হয়।"
+      },
+      {
+        q: "10. I found him 'sick'. — এখানে 'sick' কোন Parts of Speech?",
+        options: ["Noun", "Pronoun", "Adverb", "Adjective"],
+        ans: 3,
+        exp: "'sick' দ্বারা তার অবস্থা (অসুস্থ) বোঝানো হয়েছে, তাই এটি Adjective।"
+      },
+      {
+        q: "11. 'Where' do you live? — এখানে 'Where' কী?",
+        options: ["Pronoun", "Adverb", "Preposition", "Conjunction"],
+        ans: 1,
+        exp: "'Where' দ্বারা স্থান বা জায়গা (Adverb of place) বোঝানো হয়েছে।"
+      },
+      {
+        q: "12. 'I go home.' — এই বাক্যে 'home' কী হিসেবে বসেছে?",
+        options: ["Object", "Complement", "Adverb", "Subject"],
+        ans: 2,
+        exp: "Verb-কে 'কোথায়' দিয়ে প্রশ্ন করলে যে উত্তর পাওয়া যায় তা Adverb (Object নয়)।"
+      },
+      {
+        q: "13. 'You look gorgeous.' — এখানে 'gorgeous' কী?",
+        options: ["Object", "Complement", "Adverb", "Verb"],
+        ans: 1,
+        exp: "'look' একটি Linking Verb। এর পর Subject-এর গুণ বসলে তাকে Complement বলে।"
+      },
+      {
+        q: "14. 'He teaches us English.' — এই বাক্যে কয়টি Object আছে?",
+        options: ["১টি", "২টি (us এবং English)", "একটিও না", "৩টি"],
+        ans: 1,
+        exp: "কাকে পড়ায়? -> us (Indirect Object)। কী পড়ায়? -> English (Direct Object)। মোট ২টি Object।"
+      },
+      {
+        q: "15. He (visit) us tomorrow.",
+        options: ["visited", "visits", "will visit", "has visited"],
+        ans: 2,
+        exp: "বাক্যে 'tomorrow' (আগামীকাল) থাকলে ভবিষ্যৎ কাল বোঝায়, তাই 'will visit' বসবে।"
+      }
+    ];
+
+    let score = 0;
+
+    function renderQuiz() {
+      score = 0;
+      document.getElementById('scoreText').innerText = `0 / ${quizData.length}`;
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      quizData.forEach((item, qIdx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+        div.innerHTML = `
+          <div class="quiz-q">${item.q}</div>
+          <div class="quiz-options" id="opts-${qIdx}">
+            ${item.options.map((opt, oIdx) => `
+              <button class="opt-btn" onclick="checkAns(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="quiz-exp" id="exp-${qIdx}"><strong>ব্যাখ্যা:</strong> ${item.exp}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function checkAns(qIdx, oIdx, btn) {
+      const parent = document.getElementById(`opts-${qIdx}`);
+      const buttons = parent.querySelectorAll('.opt-btn');
+      const correctIdx = quizData[qIdx].ans;
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === correctIdx) b.classList.add('correct');
+      });
+
+      if (oIdx === correctIdx) {
+        score++;
+        document.getElementById('scoreText').innerText = `${score} / ${quizData.length}`;
+      } else {
+        btn.classList.add('wrong');
+      }
+
+      document.getElementById(`exp-${qIdx}`).style.display = 'block';
+    }
+
+    // Initialize
+    renderVerbs();
+    renderQuiz();
+  </script>
+</body>
+</html>
